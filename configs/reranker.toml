@@ -1,0 +1,51 @@
+[model]
+implementation = "huggingface-transformers"
+model_id = "BAAI/bge-reranker-base"
+model_revision = "75bc78764e5eeb49e6a4a085e65eb2985ce82320"
+license = "MIT"
+backend = "pytorch"
+device = "cuda"
+dtype = "float32"
+trust_remote_code = false
+attention_implementation = "eager"
+
+[tokenizer]
+max_length = 512
+truncation = "longest_first"
+truncation_side = "right"
+padding = "longest"
+
+[inference]
+batch_size = 8
+candidate_top_k = 20
+seed = 42
+score = "raw_model_logit"
+sigmoid_normalization = false
+
+[evaluation]
+recall_at = [1, 3, 5]
+top_chunk_ids = 5
+top_document_ids = 5
+
+[inputs]
+chunks = "data/processed/techqa-rag-eval/retrieval/chunks.jsonl"
+questions = "data/processed/techqa-rag-eval/retrieval/retrieval_questions.jsonl"
+retrieval_manifest = "data/processed/techqa-rag-eval/retrieval/retrieval_manifest.json"
+dense_config = "configs/dense.toml"
+dense_manifest = "artifacts/indexes/dense-bge-base-en-v1.5/dense_index_manifest.json"
+sparse_hybrid_config = "configs/sparse_hybrid.toml"
+sparse_hybrid_manifest = "artifacts/indexes/sparse-bm25s-robertson/sparse_hybrid_manifest.json"
+comparison_summary = "data/processed/techqa-rag-eval/sparse_hybrid/retrieval_comparison_summary.json"
+
+[outputs]
+directory = "data/processed/techqa-rag-eval/reranker"
+summary = "reranker_evaluation_summary.json"
+results = "reranker_evaluation_results.jsonl"
+comparison = "retrieval_four_method_comparison.json"
+manifest = "reranker_manifest.json"
+model_cache = "artifacts/model_cache/huggingface"
+
+# Snapshot assertions only.
+[validation]
+expected_chunks = 2701
+expected_questions = 610

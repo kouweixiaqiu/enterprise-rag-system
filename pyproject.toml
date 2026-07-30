@@ -13,6 +13,7 @@ dependencies = [
     "huggingface-hub>=0.34,<2",
     "numpy>=2,<3",
     "sentence-transformers>=5.1,<6",
+    "transformers>=5.14,<6",
 ]
 
 [project.optional-dependencies]
@@ -26,6 +27,7 @@ techqa-prepare = "enterprise_rag.data.techqa_prepare:main"
 retrieval-build = "enterprise_rag.retrieval.build:main"
 dense-build = "enterprise_rag.dense.build:main"
 sparse-hybrid-build = "enterprise_rag.sparse.build:main"
+reranker-build = "enterprise_rag.rerank.build:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
