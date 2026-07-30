@@ -17,6 +17,7 @@ dev = [
 [project.scripts]
 techqa-download = "enterprise_rag.data.techqa_download:main"
 techqa-prepare = "enterprise_rag.data.techqa_prepare:main"
+retrieval-build = "enterprise_rag.retrieval.build:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

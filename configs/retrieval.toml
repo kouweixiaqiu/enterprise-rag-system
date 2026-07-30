@@ -1,0 +1,22 @@
+[inputs]
+documents = "data/processed/techqa-rag-eval/documents.jsonl"
+questions = "data/processed/techqa-rag-eval/questions.jsonl"
+manifest = "data/processed/techqa-rag-eval/manifest.json"
+
+[outputs]
+directory = "data/processed/techqa-rag-eval/retrieval"
+chunks = "chunks.jsonl"
+questions = "retrieval_questions.jsonl"
+manifest = "retrieval_manifest.json"
+
+[chunking]
+chunker_version = "paragraph-v1"
+target_chars = 1200
+max_chars = 1600
+overlap_chars = 200
+
+# These values validate the accepted snapshot. They do not control processing.
+[validation]
+expected_documents = 496
+expected_train_questions = 450
+expected_dev_questions = 160
