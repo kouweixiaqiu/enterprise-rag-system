@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+build/
+dist/
+
+# Local configuration
+.env
+
+# Dataset files are reproducible outputs and must not be committed.
+data/raw/
+data/interim/
+data/processed/
+
+# Future model and index artifacts
+artifacts/model_cache/
+artifacts/indexes/
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

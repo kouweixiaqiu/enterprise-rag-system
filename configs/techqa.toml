@@ -1,0 +1,9 @@
+[source]
+repository = "nvidia/TechQA-RAG-Eval"
+revision = "0b5bbc84b7f07d6d09d063130e90b716d8d4a32a"
+license = "Apache-2.0"
+files = [".gitattributes", "README.md", "corpus.zip", "train.json"]
+
+[paths]
+raw_dir = "data/raw/techqa-rag-eval"
+processed_dir = "data/processed/techqa-rag-eval"
