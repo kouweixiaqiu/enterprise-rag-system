@@ -1,0 +1,26 @@
+[service]
+host = "0.0.0.0"
+port = 8000
+
+[database]
+url = "sqlite:///data/runtime/app.db"
+echo = false
+busy_timeout_ms = 5000
+foreign_keys = true
+wal = true
+
+[storage]
+upload_directory = "data/runtime/uploads"
+max_upload_bytes = 20971520
+read_chunk_bytes = 1048576
+
+[runtime]
+index_directory = "artifacts/runtime"
+dense_config = "configs/dense.toml"
+sparse_config = "configs/sparse_hybrid.toml"
+reranker_config = "configs/reranker.toml"
+generation_config = "configs/generation.toml"
+retrieval_config = "configs/retrieval.toml"
+
+[worker]
+queue_size = 100

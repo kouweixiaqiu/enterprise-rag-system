@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enterprise RAG</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">ENTERPRISE KNOWLEDGE BASE</p>
+      <h1>Answers grounded in your documents.</h1>
+      <p id="service-status" class="status">Checking service…</p>
+    </header>
+
+    <section class="panel">
+      <h2>Documents</h2>
+      <form id="upload-form">
+        <input id="file" name="file" type="file"
+               accept=".txt,.md,.markdown,.pdf,.docx" required>
+        <button type="submit">Upload</button>
+      </form>
+      <p class="hint">UTF-8 TXT, Markdown, text PDF, or DOCX. Maximum {{ max_upload_mb }} MB. OCR is not supported.</p>
+      <p id="upload-message" class="message"></p>
+      <div id="documents" class="documents"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Ask the knowledge base</h2>
+      <form id="query-form">
+        <textarea id="question" rows="4" placeholder="Ask a question about the indexed documents…" required></textarea>
+        <button type="submit">Generate grounded answer</button>
+      </form>
+      <p id="query-message" class="message"></p>
+      <article id="answer" hidden>
+        <h3>Answer</h3>
+        <p id="answer-text"></p>
+        <div id="citations"></div>
+      </article>
+    </section>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

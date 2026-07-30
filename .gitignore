@@ -16,10 +16,12 @@ dist/
 data/raw/
 data/interim/
 data/processed/
+data/runtime/
 
 # Future model and index artifacts
 artifacts/model_cache/
 artifacts/indexes/
+artifacts/runtime/
 
 # Editors and operating systems
 .idea/

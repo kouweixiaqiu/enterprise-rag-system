@@ -1,0 +1,30 @@
+services:
+  migrate:
+    build: .
+    command: ["python3", "-m", "alembic", "upgrade", "head"]
+    volumes:
+      - runtime-data:/app/data/runtime
+    profiles: ["tools"]
+
+  app:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "8000:8000"
+    volumes:
+      - runtime-data:/app/data/runtime
+      - runtime-indexes:/app/artifacts/runtime
+      - model-cache:/app/artifacts/model_cache
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=5)"]
+      interval: 10s
+      timeout: 6s
+      retries: 12
+      start_period: 20s
+
+volumes:
+  runtime-data:
+  runtime-indexes:
+  model-cache:
