@@ -1,0 +1,39 @@
+[model]
+model_id = "BAAI/bge-base-en-v1.5"
+model_revision = "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+license = "MIT"
+query_instruction = "Represent this sentence for searching relevant passages: "
+normalize_embeddings = true
+device = "cpu"
+batch_size = 16
+max_seq_length = 512
+expected_dimension = 768
+
+[index]
+index_type = "IndexFlatIP"
+metric = "cosine_via_inner_product_on_l2_normalized_vectors"
+
+[evaluation]
+recall_at = [1, 3, 5]
+top_document_ids = 5
+
+[inputs]
+chunks = "data/processed/techqa-rag-eval/retrieval/chunks.jsonl"
+questions = "data/processed/techqa-rag-eval/retrieval/retrieval_questions.jsonl"
+retrieval_manifest = "data/processed/techqa-rag-eval/retrieval/retrieval_manifest.json"
+
+[outputs]
+index_directory = "artifacts/indexes/dense-bge-base-en-v1.5"
+model_cache = "artifacts/model_cache/huggingface"
+index = "index.faiss"
+vectors = "chunk_embeddings.npy"
+row_mapping = "row_mapping.jsonl"
+manifest = "dense_index_manifest.json"
+evaluation_directory = "data/processed/techqa-rag-eval/dense"
+evaluation_summary = "dense_evaluation_summary.json"
+evaluation_results = "dense_evaluation_results.jsonl"
+
+# Snapshot assertions only; these values never control generic processing.
+[validation]
+expected_chunks = 2701
+expected_questions = 610
