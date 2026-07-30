@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Enterprise knowledge base question answering system"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "bm25s>=0.3.10,<0.4",
     "faiss-cpu>=1.12,<2",
     "huggingface-hub>=0.34,<2",
     "numpy>=2,<3",
@@ -24,6 +25,7 @@ techqa-download = "enterprise_rag.data.techqa_download:main"
 techqa-prepare = "enterprise_rag.data.techqa_prepare:main"
 retrieval-build = "enterprise_rag.retrieval.build:main"
 dense-build = "enterprise_rag.dense.build:main"
+sparse-hybrid-build = "enterprise_rag.sparse.build:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

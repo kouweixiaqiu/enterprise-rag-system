@@ -1,0 +1,48 @@
+[bm25]
+implementation = "bm25s"
+method = "robertson"
+k1 = 1.5
+b = 0.75
+backend = "numpy"
+stemming = false
+stopword_removal = false
+license = "MIT"
+
+[tokenizer]
+version = "techqa-word-v1"
+unicode_normalization = "NFKC"
+lowercase = true
+regex = "(?u)\\w+(?:[./:]\\w+)*|\\+\\+|#"
+
+[hybrid]
+rrf_k = 60
+dense_weight = 1
+sparse_weight = 1
+
+[evaluation]
+recall_at = [1, 3, 5]
+top_document_ids = 5
+
+[inputs]
+chunks = "data/processed/techqa-rag-eval/retrieval/chunks.jsonl"
+questions = "data/processed/techqa-rag-eval/retrieval/retrieval_questions.jsonl"
+retrieval_manifest = "data/processed/techqa-rag-eval/retrieval/retrieval_manifest.json"
+dense_config = "configs/dense.toml"
+dense_manifest = "artifacts/indexes/dense-bge-base-en-v1.5/dense_index_manifest.json"
+dense_evaluation_summary = "data/processed/techqa-rag-eval/dense/dense_evaluation_summary.json"
+
+[outputs]
+index_directory = "artifacts/indexes/sparse-bm25s-robertson"
+evaluation_directory = "data/processed/techqa-rag-eval/sparse_hybrid"
+row_mapping = "row_mapping.jsonl"
+manifest = "sparse_hybrid_manifest.json"
+bm25_summary = "bm25_evaluation_summary.json"
+bm25_results = "bm25_evaluation_results.jsonl"
+hybrid_summary = "hybrid_evaluation_summary.json"
+hybrid_results = "hybrid_evaluation_results.jsonl"
+comparison_summary = "retrieval_comparison_summary.json"
+
+# Snapshot assertions only; these values never control generic algorithms.
+[validation]
+expected_chunks = 2701
+expected_questions = 610
