@@ -33,7 +33,7 @@ evaluation_directory = "data/processed/techqa-rag-eval/dense"
 evaluation_summary = "dense_evaluation_summary.json"
 evaluation_results = "dense_evaluation_results.jsonl"
 
-# Snapshot assertions only; these values never control generic processing.
+# 仅用于校验固定快照，不控制通用处理流程。
 [validation]
 expected_chunks = 2701
 expected_questions = 610

@@ -5,8 +5,9 @@ RUN python3 -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 COPY pyproject.toml ./
 COPY src ./src
-RUN python3 -m pip install --no-cache-dir --upgrade pip \
-    && python3 -m pip install --no-cache-dir .
+RUN python3 -m pip install --no-cache-dir --upgrade pip
+RUN python3 -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
+RUN python3 -m pip install --no-cache-dir .
 
 FROM python:3.12-slim
 

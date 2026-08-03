@@ -15,7 +15,7 @@ target_chars = 1200
 max_chars = 1600
 overlap_chars = 200
 
-# These values validate the accepted snapshot. They do not control processing.
+# 用于校验已接受的固定快照，不控制实际处理数量。
 [validation]
 expected_documents = 496
 expected_train_questions = 450

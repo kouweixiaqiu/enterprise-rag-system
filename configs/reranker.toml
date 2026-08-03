@@ -45,7 +45,7 @@ comparison = "retrieval_four_method_comparison.json"
 manifest = "reranker_manifest.json"
 model_cache = "artifacts/model_cache/huggingface"
 
-# Snapshot assertions only.
+# 仅用于校验固定快照。
 [validation]
 expected_chunks = 2701
 expected_questions = 610

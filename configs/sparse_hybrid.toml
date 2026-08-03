@@ -42,7 +42,7 @@ hybrid_summary = "hybrid_evaluation_summary.json"
 hybrid_results = "hybrid_evaluation_results.jsonl"
 comparison_summary = "retrieval_comparison_summary.json"
 
-# Snapshot assertions only; these values never control generic algorithms.
+# 仅用于校验固定快照，不控制通用算法。
 [validation]
 expected_chunks = 2701
 expected_questions = 610

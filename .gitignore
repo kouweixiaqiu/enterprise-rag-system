@@ -1,4 +1,4 @@
-# Python
+# Python 环境与构建产物
 .venv/
 __pycache__/
 *.py[cod]
@@ -9,21 +9,21 @@ htmlcov/
 build/
 dist/
 
-# Local configuration
+# 本地配置
 .env
 
-# Dataset files are reproducible outputs and must not be committed.
+# 数据集与运行数据可重新生成，不提交 Git。
 data/raw/
 data/interim/
 data/processed/
 data/runtime/
 
-# Future model and index artifacts
+# 模型缓存与索引产物
 artifacts/model_cache/
 artifacts/indexes/
 artifacts/runtime/
 
-# Editors and operating systems
+# 编辑器与操作系统文件
 .idea/
 .vscode/
 .DS_Store
