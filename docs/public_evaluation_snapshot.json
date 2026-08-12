@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "purpose": "Small public evidence snapshot copied from locally verified TechQA evaluation artifacts; no dataset text, model weights, per-question results, or generated answers are included.",
+  "dataset": {
+    "name": "NVIDIA TechQA-RAG-Eval",
+    "repository": "nvidia/TechQA-RAG-Eval",
+    "revision": "0b5bbc84b7f07d6d09d063130e90b716d8d4a32a",
+    "license": "Apache-2.0",
+    "answerable_questions": {
+      "train": 450,
+      "full_dev": 160
+    },
+    "corpus": {
+      "unique_documents": 496,
+      "chunks": 2701,
+      "chunker": "paragraph-v1"
+    }
+  },
+  "retrieval_evaluation": {
+    "evaluation_unit": "document_id",
+    "split": "decontaminated_dev",
+    "split_definition": "DEV answerable questions excluding exact question-text duplicates found in TRAIN",
+    "full_dev_questions": 160,
+    "excluded_exact_train_duplicates": 13,
+    "questions": 147,
+    "metric_definitions": {
+      "recall_at_k": "Mean indicator that the gold document's first rank is at most k after collapsing chunk results to unique document IDs",
+      "mrr": "Mean reciprocal rank of the gold document's first rank"
+    },
+    "methods": {
+      "dense": {
+        "recall_at_1": 0.80952381,
+        "recall_at_3": 0.94557823,
+        "recall_at_5": 0.96598639,
+        "mrr": 0.88131951
+      },
+      "bm25": {
+        "recall_at_1": 0.83673469,
+        "recall_at_3": 0.88435374,
+        "recall_at_5": 0.93877551,
+        "mrr": 0.87296326
+      },
+      "hybrid": {
+        "recall_at_1_hits": 124,
+        "recall_at_1": 0.84353741,
+        "recall_at_3": 0.93877551,
+        "recall_at_5": 0.94557823,
+        "mrr": 0.89638673
+      },
+      "reranker": {
+        "recall_at_1": 0.72108844,
+        "recall_at_3": 0.82993197,
+        "recall_at_5": 0.91156463,
+        "mrr": 0.79951544
+      }
+    },
+    "reranker_vs_hybrid": {
+      "gold_document_rank": {
+        "improved": 9,
+        "unchanged": 105,
+        "declined": 33
+      },
+      "reranker_delta": {
+        "recall_at_1": -0.12244897,
+        "recall_at_3": -0.10884354,
+        "recall_at_5": -0.0340136,
+        "mrr": -0.09687129
+      },
+      "conclusion": "The fixed reranker evaluation is below Hybrid on all reported decontaminated DEV retrieval metrics."
+    },
+    "configs": [
+      "configs/retrieval.toml",
+      "configs/dense.toml",
+      "configs/sparse_hybrid.toml",
+      "configs/reranker.toml"
+    ]
+  },
+  "generation_evaluation": {
+    "name": "full_dev_generation",
+    "split_definition": "Full answerable DEV excluding two questions whose gold answers are blank",
+    "full_dev_questions": 160,
+    "excluded_blank_gold_answers": 2,
+    "questions": 158,
+    "retrieval_context": "Dense top-5 unique documents, one chunk per document",
+    "metrics": {
+      "citation_presence_rate": 0.98148148,
+      "citation_presence_numerator": 106,
+      "citation_presence_denominator": 108,
+      "citation_precision": 0.81751055,
+      "gold_document_citation_rate": 0.85443038,
+      "token_f1": 0.31609696,
+      "rouge_l_f1": 0.24642754,
+      "exact_match": 0.0,
+      "insufficient_context_count": 50,
+      "parse_failure_count": 2
+    },
+    "metric_definitions": {
+      "citation_presence_rate": "Among responses not marked insufficient_context, the fraction containing at least one valid citation; this is not answer accuracy",
+      "citation_precision": "Per-question fraction of valid cited sources whose document_id equals the gold document_id, averaged over all 158 questions; this is not factual accuracy",
+      "gold_document_citation_rate": "Fraction of all questions whose response cites the gold document at least once",
+      "token_f1": "Mean normalized token-overlap F1 between generated and gold answers; this is not answer accuracy",
+      "rouge_l_f1": "Mean normalized longest-common-subsequence F1 between generated and gold answers"
+    },
+    "config": "configs/generation.toml"
+  },
+  "local_artifact_provenance": {
+    "note": "These source artifacts remain gitignored. Hashes allow a local regeneration or retained evaluation directory to be checked against this public snapshot.",
+    "documents_jsonl_sha256": "6950a61e77dd76b65f31d958cef42c3717c50f131b62658bba8af1b771844fbc",
+    "chunks_jsonl_sha256": "0c3bbfb522a068ebf12f1179fc1221a9d5b45cbd23491b409eeeb512230b8f1c",
+    "retrieval_questions_jsonl_sha256": "e1a82b0200be3324b3fa35dc17c956daaf0bf2ab7bc9e15488037160f41ceec4",
+    "generation_results_jsonl_sha256": "1e7dc6a0965d4ad29b43dc1ad66155e28ae8fea6a914055a40708d9b86d61dd7",
+    "generation_summary_json_sha256": "3c92c937d2c4d7b0c7251631bf963848457f80efaa381213c17999e32b44625f"
+  }
+}

@@ -66,7 +66,7 @@ uploaded → parsing → chunking → embedding → indexing → ready
 | Hybrid | Dense 与 BM25 排名经 RRF 融合，`rrf_k=60`、等权 | 当前最终检索方案；兼顾语义与关键词，在去污染 DEV 上取得最高 R@1 和 MRR。 |
 | Reranker | Hybrid top-20 候选经 `BAAI/bge-reranker-base` Cross-Encoder 重排 | 作为实验与可选接口保留；固定配置要求 CUDA/float32，本次评测低于 Hybrid。 |
 
-检索最终选择 **Hybrid**。在去污染 DEV 的 147 个问题上，它的 R@1 为 `0.8435`、MRR 为 `0.8964`，均为四种方案最高；相比只使用 Dense 或 BM25，更适合同时处理自然语言语义和企业文档中的精确术语。Reranker 不仅引入 CUDA 依赖，本次固定评测的各项指标也低于 Hybrid，因此不作为默认选择。
+检索最终选择 **Hybrid**。在检索评测的去污染 DEV 147 个问题上，124 个问题的正确文档排在第 1 位，因此 R@1 为 `124/147 = 0.8435`；正确文档倒数排名的均值 MRR 为 `0.8964`。这两项均为四种方案最高。相比只使用 Dense 或 BM25，Hybrid 更适合同时处理自然语言语义和企业文档中的精确术语。Reranker 不仅引入 CUDA 依赖，本次固定评测的各项指标也低于 Hybrid，因此不作为默认选择。
 
 需要区分的是，`/api/v1/query` 的**生成上下文选择**仍固定使用 Dense：配置记录的 TRAIN Recall@5 为 Dense `0.9267`、Hybrid `0.9178`、Reranker `0.9200`，所以五文档生成上下文选择了 Dense。这是生成链路的固定实验决策，不改变 Hybrid 作为最终通用检索方案的结论。
 
@@ -79,7 +79,7 @@ uploaded → parsing → chunking → embedding → indexing → ready
 - 去除与 TRAIN 问题文本完全重复的 DEV 样本后，得到 147 个去污染 DEV 问题；
 - 生成评测排除 2 个空答案样本，因此 full DEV generation 使用 158 个问题。
 
-检索评测以 `document_id` 为单位：R@K 表示正确文档出现在前 K 个唯一文档中的比例，MRR 使用正确文档首个命中名次的倒数。以下数字直接来自仓库现有的 `data/processed/techqa-rag-eval/**/**_summary.json` 和 `retrieval_four_method_comparison.json`，没有重新运行全量模型评测。
+检索评测以 `document_id` 为单位：R@K 表示正确文档出现在前 K 个唯一文档中的比例，MRR 使用正确文档首个命中名次的倒数。以下数字来自本地固定评测产物，并汇总在 Git 跟踪的轻量公开证据 [public_evaluation_snapshot.json](docs/public_evaluation_snapshot.json) 中；原始数据、逐题结果、完整生成回答、模型和索引仍不提交 Git。这里没有重新运行全量模型评测。
 
 | 去污染 DEV（147 题） | R@1 | R@3 | R@5 | MRR |
 |---|---:|---:|---:|---:|
@@ -88,7 +88,7 @@ uploaded → parsing → chunking → embedding → indexing → ready
 | **Hybrid** | **0.8435** | 0.9388 | 0.9456 | **0.8964** |
 | Reranker | 0.7211 | 0.8299 | 0.9116 | 0.7995 |
 
-固定生成评测的 full DEV generation（158 题）结果为：citation precision `0.8175`、citation presence rate `0.9815`、gold-document citation rate `0.8544`、token F1 `0.3161`、ROUGE-L F1 `0.2464`。其中 token F1 和 ROUGE-L 是确定性的文本重叠指标，不等同于事实正确率；生成结果还受外部模型服务影响。
+固定带引用生成评测的 full DEV generation（158 题）结果为：citation precision `0.8175`、citation presence rate `0.9815`、gold-document citation rate `0.8544`、token F1 `0.3161`、ROUGE-L F1 `0.2464`。其中 citation presence rate 的分母是未标记 `insufficient_context` 的 108 条回答，106 条至少包含一个有效引用，即 `106/108 = 0.9815`；它只衡量引用是否出现，不是回答准确率。citation precision 是逐题计算“有效引用中指向 gold document 的比例”后再取均值，也不是事实正确率。token F1 和 ROUGE-L 是确定性的文本重叠指标，同样不等同于准确率；生成结果还受外部模型服务影响。
 
 ## 项目结构
 
@@ -225,6 +225,8 @@ cp .env.example .env
 ## 测试
 
 现有自动化测试使用 fake encoder、fake reranker、fake OpenRouter transport、临时数据库和临时索引，正常情况下不访问外部模型服务：
+
+当前测试源码包含 86 个测试函数；pytest 参数化展开后统一收集并执行 94 个测试项。测试数量以 pytest 收集结果为准。
 
 ```bash
 ./.venv/bin/pytest -q
